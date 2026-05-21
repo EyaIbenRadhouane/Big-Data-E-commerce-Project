@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce MongoDB</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--navy:#0a1628;--blue:#1a3a6b;--accent:#3b82f6;--accent2:#10b981;--light:#f8fafc;--muted:#94a3b8;--card:#ffffff;--border:#e2e8f0}
+  body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--navy);min-height:100vh}
+  header{background:var(--navy);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:70px;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:white}
+  .logo span{color:var(--accent)}
+  .header-badge{background:rgba(59,130,246,0.15);color:var(--accent);padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:500;border:1px solid rgba(59,130,246,0.3)}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:50px 40px 40px}
+  .hero h1{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:white;margin-bottom:6px}
+  .hero p{color:var(--muted);font-size:0.95rem}
+  .stats{display:flex;gap:16px;padding:0 40px;margin-top:-28px;margin-bottom:32px}
+  .stat-card{background:var(--card);border-radius:14px;padding:20px 24px;flex:1;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:1px solid var(--border);display:flex;align-items:center;gap:16px}
+  .stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+  .stat-icon.blue{background:#eff6ff}.stat-icon.green{background:#f0fdf4}.stat-icon.gold{background:#fffbeb}
+  .stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--navy);line-height:1}
+  .stat-label{font-size:0.8rem;color:var(--muted);margin-top:3px;font-weight:500}
+  .main{padding:0 40px 40px}
+  .toolbar{background:var(--card);border-radius:14px;padding:20px 24px;margin-bottom:16px;border:1px solid var(--border);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .search-wrap{position:relative;flex:1;min-width:200px}
+  .search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);width:18px;height:18px}
+  #searchInput{width:100%;padding:10px 14px 10px 42px;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--navy);outline:none;transition:border-color 0.2s;background:var(--light)}
+  #searchInput:focus{border-color:var(--accent);background:white}
+  .cats{display:flex;gap:8px;flex-wrap:wrap}
+  .cat-btn{padding:8px 16px;border-radius:20px;border:1.5px solid var(--border);background:white;color:var(--navy);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+  .cat-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .cat-btn.active{background:var(--accent);border-color:var(--accent);color:white}
+  .results-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .results-count{font-size:0.88rem;color:var(--muted)}
+  .results-count strong{color:var(--navy);font-weight:600}
+  .table-wrap{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+  table{width:100%;border-collapse:collapse}
+  thead tr{background:var(--navy)}
+  thead th{padding:14px 20px;text-align:left;color:white;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.3px}
+  tbody tr{border-bottom:1px solid var(--border);transition:background 0.15s}
+  tbody tr:last-child{border-bottom:none}
+  tbody tr:hover{background:#f0f7ff}
+  tbody td{padding:14px 20px;font-size:0.9rem;color:var(--navy);vertical-align:middle}
+  .prod-name{font-weight:500;font-family:'Syne',sans-serif;font-size:0.92rem}
+  .prod-desc{font-size:0.8rem;color:var(--muted);margin-top:2px}
+  .cat-tag{display:inline-block;background:#eff6ff;color:var(--accent);border:1px solid #bfdbfe;padding:4px 12px;border-radius:12px;font-size:0.78rem;font-weight:500}
+  .price{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--accent)}
+  .stock-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.8rem;font-weight:500;background:#f0fdf4;color:var(--accent2);border:1px solid #bbf7d0}
+  .stock-badge.low{background:#fef2f2;color:#ef4444;border-color:#fecaca}
+  .empty-row td{text-align:center;padding:60px 20px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Shop<span>DB</span></div>
+</header>
+
+<div class="hero">
+  <h1>Dashboard Produits</h1>
+  <p>Gestion du catalogue via MongoDB</p>
+</div>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-icon blue">📦</div>
+    <div><div class="stat-num" id="statProduits">-</div><div class="stat-label">Produits</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">👥</div>
+    <div><div class="stat-num" id="statClients">-</div><div class="stat-label">Clients</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon gold">🛒</div>
+    <div><div class="stat-num" id="statCommandes">-</div><div class="stat-label">Commandes</div></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Rechercher un produit..." oninput="filterProducts()">
+    </div>
+    <div class="cats" id="catButtons">
+      <button class="cat-btn active" data-cat="all" onclick="setCat('all',this)">Tous</button>
+    </div>
+  </div>
+
+  <div class="results-bar">
+    <div class="results-count" id="resultsCount">Chargement...</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Catégorie</th>
+          <th>Prix</th>
+          <th>Stock</th>
+        </tr>
+      </thead>
+      <tbody id="productTable">
+        <tr class="empty-row"><td colspan="4">Chargement...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  let allProducts = [];
+  let currentCat = 'all';
+
+  async function loadStats() {
+    const res = await fetch('/api/categories/stats');
+    const s = await res.json();
+    document.getElementById('statProduits').textContent = s.totalProduits;
+    document.getElementById('statClients').textContent = s.totalClients;
+    document.getElementById('statCommandes').textContent = s.totalCommandes;
+  }
+
+  async function loadCategories() {
+    const res = await fetch('/api/categories');
+    const cats = await res.json();
+    const container = document.getElementById('catButtons');
+    cats.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-btn';
+      btn.dataset.cat = c._id;
+      btn.textContent = c.nom;
+      btn.onclick = () => setCat(c._id.toString(), btn);
+      container.appendChild(btn);
+    });
+  }
+
+  async function loadProducts() {
+    const res = await fetch('/api/produits');
+    allProducts = await res.json();
+    renderProducts(allProducts);
+  }
+
+  function setCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterProducts();
+  }
+
+  function filterProducts() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    let filtered = allProducts;
+    if (currentCat !== 'all') filtered = filtered.filter(p => p.categorie_id === currentCat);
+    if (q) filtered = filtered.filter(p => p.nom.toLowerCase().includes(q) || (p.desc && p.desc.toLowerCase().includes(q)));
+    renderProducts(filtered);
+  }
+
+  function renderProducts(products) {
+    const tbody = document.getElementById('productTable');
+    document.getElementById('resultsCount').innerHTML = '<strong>' + products.length + '</strong> produit(s) trouvé(s)';
+    if (products.length === 0) {
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="4"><strong>Aucun produit trouvé</strong></td></tr>';
+      return;
+    }
+    tbody.innerHTML = products.map(p => {
+      const sc = p.stock < 25 ? 'low' : '';
+      return '<tr>' +
+        '<td><div class="prod-name">' + p.nom + '</div><div class="prod-desc">' + (p.desc || '') + '</div></td>' +
+        '<td>' + (p.catNom ? '<span class="cat-tag">' + p.catNom + '</span>' : '-') + '</td>' +
+        '<td><span class="price">' + p.prix.toFixed(2) + ' DT</span></td>' +
+        '<td><span class="stock-badge ' + sc + '">' + p.stock + ' unités</span></td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  loadStats();
+  loadCategories();
+  loadProducts();
+</script>
+</body>
+</html>
