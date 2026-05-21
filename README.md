@@ -38,11 +38,53 @@ interface_user/
 │   ├── produits.js
 │   └── categories.js
 │
-├── node_modules/          # Installed dependencies
+├── node_modules/  # Installed dependencies
 │
+├── rapport/
+│
+│
+├── commandes/
+│       
 └── README.md
+
+---
+```
+## 📄 Project Documentation
+
+### Report
+
+The project report is available in:
+
+```text
+rapport/MINI-PROJET_BIG_DATA.pdf
 ```
 
+The report contains:
+- NoSQL modeling
+- UML class diagram
+- Embedding vs Referencing strategy
+- MongoDB implementation
+- Aggregation queries
+- MapReduce
+- Web interface explanation
+
+---
+
+## 🧪 MongoDB Commands
+
+MongoDB queries and commands used in the project are available in:
+
+```text
+commandes/mongodb_commands.txt
+```
+
+This file contains:
+- CRUD queries
+- Aggregation pipelines
+- `$lookup`
+- MapReduce queries
+- Update operations
+- Filtering and sorting queries
 ---
 
 # ⚙️ Technologies Used
