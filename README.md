@@ -284,7 +284,7 @@ npx nodemon app.js
 
 ---
 
-# 👤 Author
+# 👤 Authoress 
 
 Eya Iben Radhouane
 
