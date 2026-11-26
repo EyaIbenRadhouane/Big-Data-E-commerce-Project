@@ -1,6 +1,6 @@
 # Big Data E-commerce Project
 
-## 📌 Overview
+## Overview
 
 This project is a web-based e-commerce management system developed with:
 
@@ -20,7 +20,7 @@ The project demonstrates the use of NoSQL databases and backend technologies com
 
 ---
 
-# 🏗️ Project Structure
+# Project Structure
 
 ```bash
 interface_user/
@@ -49,7 +49,7 @@ interface_user/
 
 ---
 ```
-## 📄 Project Documentation
+## Project Documentation
 
 ### Report
 
@@ -70,7 +70,7 @@ The report contains:
 
 ---
 
-## 🧪 MongoDB Commands
+## MongoDB Commands
 
 MongoDB queries and commands used in the project are available in:
 
@@ -87,7 +87,7 @@ This file contains:
 - Filtering and sorting queries
 ---
 
-# ⚙️ Technologies Used
+# Technologies Used
 
 ## Backend
 
@@ -107,7 +107,7 @@ This file contains:
 
 ---
 
-# 📦 Prerequisites
+# Prerequisites
 
 Before running the project, install:
 
@@ -118,7 +118,7 @@ Before running the project, install:
 
 ---
 
-# 🚀 Installation
+# Installation
 
 ## 1. Clone the repository
 
@@ -150,7 +150,7 @@ npm install
 
 ---
 
-# 🗄️ Configure MongoDB
+# Configure MongoDB
 
 Make sure MongoDB is installed and running locally.
 
@@ -168,7 +168,7 @@ ecommerce_db
 
 ---
 
-# ▶️ Run the Project
+# Run the Project
 
 Start the server:
 
@@ -184,7 +184,7 @@ npx nodemon app.js
 
 ---
 
-# 🌐 Access the Application
+# Access the Application
 
 Open your browser and go to:
 
@@ -194,7 +194,7 @@ http://localhost:3000
 
 ---
 
-# 🔌 API Endpoints
+# API Endpoints
 
 ## Products
 
@@ -228,7 +228,7 @@ POST /api/categories
 
 ---
 
-# 📊 Big Data Concepts Used
+# Big Data Concepts Used
 
 This project introduces several Big Data related concepts:
 
@@ -241,7 +241,7 @@ This project introduces several Big Data related concepts:
 
 ---
 
-# 🔐 Project Features
+# Project Features
 
 * Product management
 * Category management
@@ -252,7 +252,7 @@ This project introduces several Big Data related concepts:
 
 ---
 
-# 🛠️ Useful Commands
+# Useful Commands
 
 ## Install dependencies
 
@@ -273,7 +273,7 @@ npx nodemon app.js
 ```
 
 ---
-# 📄 Future Improvements
+# Future Improvements
 
 * Authentication system
 * Admin dashboard
@@ -284,12 +284,8 @@ npx nodemon app.js
 
 ---
 
-# 👤 Authoress 
+# Authoress 
 
 Eya Iben Radhouane
 
 ---
-
-# 📜 License
-
-This project was developed for educational purposes.
